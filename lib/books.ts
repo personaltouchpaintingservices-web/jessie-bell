@@ -1,7 +1,7 @@
 // All book content lives here for now. In Step 4 this moves into Supabase
 // so Jessie can edit it without touching code.
 
-export type BookStatus = 'new' | 'out' | 'soon' | 'teaser';
+export type BookStatus = 'new' | 'out' | 'soon' | 'series';
 
 export type Book = {
   slug: string;
@@ -20,7 +20,7 @@ export const STATUS_LABEL: Record<BookStatus, string> = {
   new: 'New release',
   out: 'Out now',
   soon: 'Coming soon',
-  teaser: 'Power Dynamics',
+  series: 'Power Dynamics',
 };
 
 export const books: Book[] = [
@@ -41,23 +41,13 @@ export const books: Book[] = [
     },
   },
   {
-    slug: 'the-audit',
-    title: 'The Audit',
-    series: 'Power Dynamics',
-    status: 'soon',
-    tagline:
-      'An exacting accountant finds a discrepancy at the Power Center, and a complication she never expected.',
-    blurb: [
-      'Amanda Majors liked order, routine, and a life with a plan. A loving fiancé. Good friends. A future that finally felt secure. Then her best friend put her name in for the biggest account in town.',
-      'The Power Center was more than a client. It was a movement, and the cornerstone of Marcus Reed’s growing vision. But weeks into the audit, the numbers stopped adding up: duplicate invoices, contractors who didn’t exist, and two hundred thousand dollars that led to an empty parking lot.',
-      'She found it. He said, “Show me.” And the offer still stands.',
-    ],
-    cover: '/images/cover-audit.jpg',
-    sample: {
-      heading: 'A job that changes everything',
-      text: 'Amanda Majors comes to the Power Center to examine the books. She discovers a discrepancy no one can explain, and a formidable operations director who wants answers.',
-    },
-    teasers: [{ src: '/images/audit-teaser.jpg', alt: 'The Audit illustrated teaser, pages 1 to 3' }],
+    slug: 'the-power-dynamic',
+    title: 'The Power Dynamic',
+    series: 'Power Dynamics · Book One · The Jackson Power Series',
+    status: 'series',
+    tagline: 'Book One of Power Dynamics, where the Jackson Power series begins.',
+    blurb: ['Book One of Power Dynamics, where the Jackson Power series begins.'],
+    cover: '/images/cover-the-power-dynamic.jpg',
   },
   {
     slug: 'the-house-next-door',
@@ -78,10 +68,29 @@ export const books: Book[] = [
     },
   },
   {
+    slug: 'the-inner-circle',
+    title: 'The Inner Circle',
+    series: 'Power Dynamics · Book Three',
+    status: 'series',
+    tagline: 'Book Three of the Power Dynamics series.',
+    blurb: ['Book Three of the Power Dynamics series.'],
+    cover: '/images/cover-the-inner-circle.jpg',
+  },
+  {
+    slug: 'the-prescription',
+    title: 'The Prescription',
+    series: 'Power Dynamics · Book Four',
+    status: 'series',
+    tagline: 'Book Four of the Power Dynamics series.',
+    blurb: ['Book Four of the Power Dynamics series.'],
+    cover: '/images/cover-the-prescription.jpg',
+  },
+  {
     slug: 'the-vote',
     title: 'The Vote',
     series: 'Power Dynamics',
-    status: 'teaser',
+    status: 'series',
+    cover: '/images/cover-the-vote.jpg',
     tagline: 'A church faces a defining choice, and the people closest to it face their own.',
     blurb: [
       'The rec center at Grace Community Church had been dying for years. Tonight, the congregation would vote.',
@@ -98,10 +107,33 @@ export const books: Book[] = [
     title: 'The Vote Part Two',
     series: 'Power Dynamics',
     status: 'soon',
+    cover: '/images/cover-the-vote-part-two.jpg',
     tagline: 'The vote is over. The consequences are just beginning.',
     blurb: ['The vote is over. The consequences are just beginning.'],
   },
+  {
+    slug: 'the-audit',
+    title: 'The Audit',
+    series: 'Power Dynamics',
+    status: 'soon',
+    tagline:
+      'An exacting accountant finds a discrepancy at the Power Center, and a complication she never expected.',
+    blurb: [
+      'Amanda Majors liked order, routine, and a life with a plan. A loving fiancé. Good friends. A future that finally felt secure. Then her best friend put her name in for the biggest account in town.',
+      'The Power Center was more than a client. It was a movement, and the cornerstone of Marcus Reed’s growing vision. But weeks into the audit, the numbers stopped adding up: duplicate invoices, contractors who didn’t exist, and two hundred thousand dollars that led to an empty parking lot.',
+      'She found it. He said, “Show me.” And the offer still stands.',
+    ],
+    cover: '/images/cover-audit.jpg',
+    sample: {
+      heading: 'A job that changes everything',
+      text: 'Amanda Majors comes to the Power Center to examine the books. She discovers a discrepancy no one can explain, and a formidable operations director who wants answers.',
+    },
+    teasers: [{ src: '/images/audit-teaser.jpg', alt: 'The Audit illustrated teaser, pages 1 to 3' }],
+  },
 ];
+
+// Covers fanned out in the home page hero
+export const FEATURED = ['the-power-dynamic', 'the-house-next-door', 'the-audit'];
 
 export function getBook(slug: string) {
   return books.find((b) => b.slug === slug);

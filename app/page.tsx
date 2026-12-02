@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { AUTHOR_AMAZON_URL, books, STATUS_LABEL } from '@/lib/books';
+import { AUTHOR_AMAZON_URL, books, FEATURED, STATUS_LABEL } from '@/lib/books';
 import { galleryItems } from '@/lib/books';
 import BookCover from './components/BookCover';
 import Gallery from './components/Gallery';
 
 export default function Home() {
-  const withCovers = books.filter((b) => b.cover);
+  const withCovers = FEATURED.map((slug) => books.find((b) => b.slug === slug)!).filter((b) => b?.cover);
   const samples = books.filter((b) => b.slug === 'the-stream' || b.slug === 'the-house-next-door');
   const audit = books.find((b) => b.slug === 'the-audit');
   const gallery = galleryItems().slice(0, 4);
@@ -35,7 +35,7 @@ export default function Home() {
           <p className="muted" style={{ marginTop: 22 }}>Adult fiction &middot; 18+ &middot; No newsletter required</p>
         </div>
         <div className="cover-fan">
-          {withCovers.slice(0, 2).map((b) => (
+          {withCovers.map((b) => (
             <Link key={b.slug} href={`/books/${b.slug}`}>
               <img src={b.cover} alt={`${b.title} cover`} />
             </Link>

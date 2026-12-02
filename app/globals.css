@@ -57,10 +57,11 @@ section { padding: 65px 24px; max-width: 1160px; margin: auto; }
 .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; min-height: 600px; }
 .hero p { max-width: 560px; font-size: 18px; }
 .cover-fan { position: relative; height: 560px; }
-.cover-fan a { position: absolute; top: 20px; width: 62%; transition: transform 0.3s; }
+.cover-fan a { position: absolute; top: 40px; width: 52%; transition: transform 0.3s; }
 .cover-fan a img { width: 100%; border-radius: 4px; box-shadow: 0 22px 50px #000b; }
-.cover-fan a:nth-child(1) { left: 0; transform: rotate(-6deg); }
-.cover-fan a:nth-child(2) { right: 0; top: 50px; transform: rotate(5deg); }
+.cover-fan a:nth-child(1) { left: 0; transform: rotate(-8deg); }
+.cover-fan a:nth-child(2) { left: 24%; top: 0; z-index: 1; }
+.cover-fan a:nth-child(3) { right: 0; transform: rotate(8deg); }
 .cover-fan a:hover { transform: rotate(0) scale(1.03); z-index: 2; }
 
 /* buttons */

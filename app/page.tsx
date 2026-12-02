@@ -1,0 +1,170 @@
+import Link from 'next/link';
+import { AUTHOR_AMAZON_URL, books, STATUS_LABEL } from '@/lib/books';
+import { galleryItems } from '@/lib/books';
+import BookCover from './components/BookCover';
+import Gallery from './components/Gallery';
+
+export default function Home() {
+  const withCovers = books.filter((b) => b.cover);
+  const samples = books.filter((b) => b.slug === 'the-stream' || b.slug === 'the-house-next-door');
+  const audit = books.find((b) => b.slug === 'the-audit');
+  const gallery = galleryItems().slice(0, 4);
+
+  return (
+    <>
+      <section className="hero" id="home">
+        <div>
+          <div className="eyebrow">Author of Power Dynamics</div>
+          <h1>
+            Desire.
+            <br />
+            <span className="script">Temptation.</span>
+            <br />
+            Power.
+          </h1>
+          <p>
+            Welcome to the world of Jessie Bell, where quiet lives meet unexpected temptations and every
+            decision has a consequence. Explore the stories, discover illustrated previews, and find your
+            next read.
+          </p>
+          <div className="buttons">
+            <a className="btn" href="#library">Explore the books</a>
+            <a className="btn secondary" href="#samples">Read a sample</a>
+            <Link className="btn secondary" href="/support">&hearts; Support Jessie</Link>
+          </div>
+          <p className="muted" style={{ marginTop: 22 }}>Adult fiction &middot; 18+ &middot; No newsletter required</p>
+        </div>
+        <div className="cover-fan">
+          {withCovers.slice(0, 2).map((b) => (
+            <Link key={b.slug} href={`/books/${b.slug}`}>
+              <img src={b.cover} alt={`${b.title} cover`} />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <div className="divider" />
+      <section id="library">
+        <div className="head">
+          <div>
+            <div className="eyebrow">The bookshelf</div>
+            <h2>Stories from <em>Power Dynamics</em></h2>
+          </div>
+          <div style={{ maxWidth: 350 }}>
+            <p>Each book has its own page with illustrated extras, a sample, and where to read it.</p>
+            <a className="btn secondary" href={AUTHOR_AMAZON_URL} target="_blank" rel="noopener noreferrer">
+              All books on Amazon
+            </a>
+          </div>
+        </div>
+        <div className="grid">
+          {books.map((b) => (
+            <article className="book" key={b.slug}>
+              <Link className="thumb" href={`/books/${b.slug}`}>
+                <BookCover book={b} />
+              </Link>
+              <div className="content">
+                <div className={`label${b.status === 'soon' ? ' soon' : ''}`}>{STATUS_LABEL[b.status]}</div>
+                <h3><Link href={`/books/${b.slug}`}>{b.title}</Link></h3>
+                <p>{b.tagline}</p>
+                <div className="actions">
+                  <Link href={`/books/${b.slug}`}>
+                    {b.sample ? 'Read sample' : b.teasers ? 'View teaser' : 'Learn more'}
+                  </Link>
+                  {b.amazonUrl && (
+                    <a href={b.amazonUrl} target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <div className="divider" />
+      <section id="samples">
+        <div className="eyebrow">A taste of the stories</div>
+        <h2>Read before you buy</h2>
+        <div className="excerpts">
+          {samples.map((b) => (
+            <div className="panel" key={b.slug}>
+              <div className="eyebrow">{b.title} &middot; Opening excerpt</div>
+              <h3>{b.sample!.heading}</h3>
+              <p className="quote">&ldquo;{b.sample!.text}&rdquo;</p>
+              {b.sample!.after && <p>{b.sample!.after}</p>}
+              <Link className="btn secondary" href={`/books/${b.slug}`}>Go to the book</Link>
+            </div>
+          ))}
+        </div>
+        {audit?.sample && (
+          <div className="panel" style={{ marginTop: 22 }}>
+            <div className="eyebrow">The Audit &middot; Coming soon</div>
+            <h3>{audit.sample.heading}</h3>
+            <p>{audit.sample.text}</p>
+            <Link className="btn secondary" href="/books/the-audit">See the teaser</Link>
+          </div>
+        )}
+      </section>
+
+      <div className="divider" />
+      <section id="gallery">
+        <div className="head">
+          <div>
+            <div className="eyebrow">From page to panel</div>
+            <h2>The illustrated gallery</h2>
+          </div>
+          <Link className="btn secondary" href="/gallery">See the full gallery</Link>
+        </div>
+        <Gallery items={gallery} />
+      </section>
+
+      <div className="divider" />
+      <section id="journal">
+        <div className="eyebrow">From behind the pages</div>
+        <h2>Jessie&rsquo;s Journal</h2>
+        <div className="panel">
+          <h3>Notes from the writer</h3>
+          <p>
+            A home for upcoming story ideas, creative experiments, behind-the-scenes reflections, and
+            occasional glimpses into Jessie&rsquo;s life. New entries will appear here soon.
+          </p>
+          <p className="muted">No mailing list. Just new posts to read whenever you visit.</p>
+        </div>
+      </section>
+
+      <div className="divider" />
+      <section id="community">
+        <div className="eyebrow">Your voice matters</div>
+        <h2>Talk about the stories</h2>
+        <div className="panel">
+          <h3>Reader discussion is coming</h3>
+          <p>
+            Each book will have its own moderated discussion space. Comments are reviewed before they
+            appear, so the conversation stays friendly and spoiler-aware.
+          </p>
+        </div>
+      </section>
+
+      <div className="divider" />
+      <section id="support">
+        <div className="eyebrow">Support independent fiction</div>
+        <h2>Help Jessie create more</h2>
+        <div className="support-feature">
+          <div>
+            <h3>Love the stories? Support their creator.</h3>
+            <p>
+              Your voluntary support helps Jessie Bell keep writing new stories, developing illustrated
+              comics, and building this growing fictional universe. No subscription, no newsletter, and
+              no exclusive rewards promised.
+            </p>
+            <div className="buttons">
+              <Link className="btn pink" href="/support">&hearts; Donate / Leave a tip</Link>
+              <a className="btn secondary" href="#library">Browse the books</a>
+            </div>
+          </div>
+          <div className="support-symbol" aria-hidden="true">&hearts;</div>
+        </div>
+      </section>
+    </>
+  );
+}

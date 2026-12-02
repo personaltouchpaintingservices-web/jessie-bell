@@ -1,0 +1,26 @@
+{
+  "name": "jessie-bell-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.2.6",
+    "@fontsource/great-vibes": "^5.2.6",
+    "@fontsource/playfair-display": "^5.2.6",
+    "@supabase/supabase-js": "^2.120.0",
+    "@vercel/analytics": "^2.0.1",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.6"
+  }
+}

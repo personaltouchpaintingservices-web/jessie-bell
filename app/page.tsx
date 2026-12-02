@@ -1,14 +1,18 @@
 import Link from 'next/link';
-import { AUTHOR_AMAZON_URL, books, FEATURED, STATUS_LABEL } from '@/lib/books';
-import { galleryItems } from '@/lib/books';
+import { AUTHOR_AMAZON_URL, STATUS_LABEL } from '@/lib/books';
+import { formatDate, galleryFrom, getBooks, getPosts } from '@/lib/data';
 import BookCover from './components/BookCover';
 import Gallery from './components/Gallery';
 
-export default function Home() {
-  const withCovers = FEATURED.map((slug) => books.find((b) => b.slug === slug)!).filter((b) => b?.cover);
-  const samples = books.filter((b) => b.slug === 'the-stream' || b.slug === 'the-house-next-door');
-  const audit = books.find((b) => b.slug === 'the-audit');
-  const gallery = galleryItems().slice(0, 4);
+export const revalidate = 60;
+
+export default async function Home() {
+  const [books, posts] = await Promise.all([getBooks(), getPosts(3)]);
+  const withCovers = books.filter((b) => b.featured && b.cover).slice(0, 3);
+  const withSamples = books.filter((b) => b.sample);
+  const samples = withSamples.slice(0, 2);
+  const extraSample = withSamples[2];
+  const gallery = galleryFrom(books).slice(0, 4);
 
   return (
     <>
@@ -96,12 +100,12 @@ export default function Home() {
             </div>
           ))}
         </div>
-        {audit?.sample && (
+        {extraSample?.sample && (
           <div className="panel" style={{ marginTop: 22 }}>
-            <div className="eyebrow">The Audit &middot; Coming soon</div>
-            <h3>{audit.sample.heading}</h3>
-            <p>{audit.sample.text}</p>
-            <Link className="btn secondary" href="/books/the-audit">See the teaser</Link>
+            <div className="eyebrow">{extraSample.title} &middot; {STATUS_LABEL[extraSample.status]}</div>
+            <h3>{extraSample.sample.heading}</h3>
+            <p>{extraSample.sample.text}</p>
+            <Link className="btn secondary" href={`/books/${extraSample.slug}`}>Go to the book</Link>
           </div>
         )}
       </section>
@@ -120,16 +124,34 @@ export default function Home() {
 
       <div className="divider" />
       <section id="journal">
-        <div className="eyebrow">From behind the pages</div>
-        <h2>Jessie&rsquo;s Journal</h2>
-        <div className="panel">
-          <h3>Notes from the writer</h3>
-          <p>
-            A home for upcoming story ideas, creative experiments, behind-the-scenes reflections, and
-            occasional glimpses into Jessie&rsquo;s life. New entries will appear here soon.
-          </p>
-          <p className="muted">No mailing list. Just new posts to read whenever you visit.</p>
+        <div className="head">
+          <div>
+            <div className="eyebrow">From behind the pages</div>
+            <h2>Jessie&rsquo;s Journal</h2>
+          </div>
+          {posts.length > 0 && <Link className="btn secondary" href="/journal">All journal entries</Link>}
         </div>
+        {posts.length === 0 ? (
+          <div className="panel">
+            <h3>Notes from the writer</h3>
+            <p>
+              A home for upcoming story ideas, creative experiments, behind-the-scenes reflections, and
+              occasional glimpses into Jessie&rsquo;s life. New entries will appear here soon.
+            </p>
+            <p className="muted">No mailing list. Just new posts to read whenever you visit.</p>
+          </div>
+        ) : (
+          <div className="posts">
+            {posts.map((p) => (
+              <Link className="panel post-card" key={p.id} href={`/journal/${p.slug}`}>
+                {p.cover_url && <img src={p.cover_url} alt="" />}
+                <div className="eyebrow">{formatDate(p.published_at)}</div>
+                <h3>{p.title}</h3>
+                <p>{p.body.slice(0, 160)}{p.body.length > 160 ? '\u2026' : ''}</p>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       <div className="divider" />
@@ -137,11 +159,12 @@ export default function Home() {
         <div className="eyebrow">Your voice matters</div>
         <h2>Talk about the stories</h2>
         <div className="panel">
-          <h3>Reader discussion is coming</h3>
+          <h3>Every book has its own discussion</h3>
           <p>
-            Each book will have its own moderated discussion space. Comments are reviewed before they
-            appear, so the conversation stays friendly and spoiler-aware.
+            Open any book and scroll to the bottom to share your thoughts. Comments are reviewed before
+            they appear, so the conversation stays friendly and spoiler-aware.
           </p>
+          <a className="btn secondary" href="#library">Pick a book</a>
         </div>
       </section>
 

@@ -152,3 +152,44 @@ footer.site a { color: var(--gold); }
   h2 { font-size: 30px; }
   .cover-fan { height: 340px; }
 }
+
+/* journal */
+.posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+.post-card { text-decoration: none; display: block; transition: border-color 0.2s; }
+.post-card:hover { border-color: var(--pink); }
+.post-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 4px; margin-bottom: 16px; }
+.article { max-width: 760px; }
+.article p { font-size: 18px; color: #e6d8e2; }
+.article-cover { width: 100%; border-radius: 6px; margin: 10px 0 30px; }
+
+/* comments */
+.comments { display: grid; gap: 18px; }
+.comment-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.comment { padding: 20px 24px; }
+.comment p { margin: 8px 0 6px; white-space: pre-wrap; }
+.comment-head { display: flex; justify-content: space-between; gap: 10px; }
+.linkish { background: none; border: 0; padding: 0; color: #9d8a9b; font: 11px var(--ui); cursor: pointer; text-decoration: underline; }
+.comment-form { display: grid; gap: 14px; }
+.comment-form label, .admin label { display: grid; gap: 6px; font: 12px var(--ui); text-transform: uppercase; letter-spacing: 1px; color: var(--gold); }
+input, textarea, select {
+  width: 100%; background: #160f1c; border: 1px solid var(--line); border-radius: 4px; color: var(--ink);
+  padding: 12px 14px; font: 16px Georgia, serif; text-transform: none; letter-spacing: 0;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--pink); }
+.comment-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.error { color: #ff9aa8; font: 13px var(--ui); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* admin */
+.admin .tabs { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+.tab { background: transparent; border: 1px solid var(--line); color: var(--sub); padding: 10px 16px; border-radius: 3px; font: 12px var(--ui); text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
+.tab.on { border-color: var(--pink); color: var(--pink); }
+.tabs.small .tab { padding: 6px 12px; }
+.admin-block { display: grid; gap: 12px; margin-top: 16px; }
+.row-btn { display: flex; align-items: center; gap: 16px; text-align: left; cursor: pointer; color: var(--ink); padding: 14px 18px; font: inherit; }
+.row-btn:hover { border-color: var(--pink); }
+.row-btn img, .row-thumb { width: 40px; height: 60px; object-fit: cover; border-radius: 2px; background: #2b1f33; flex: none; }
+.row-btn strong { flex: 1; font-weight: normal; }
+label.check { display: flex; align-items: center; gap: 10px; }
+label.check input { width: auto; }

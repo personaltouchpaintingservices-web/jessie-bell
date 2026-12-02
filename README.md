@@ -11,6 +11,8 @@ automatically from GitHub.
 | `/` | Home: hero, bookshelf, samples, gallery preview, journal, community, support |
 | `/books/[slug]` | One page per book: cover, blurb, Amazon button, sample, illustrated teaser |
 | `/gallery` | All teaser pages; tap to enlarge |
+| `/journal` | Jessie's Journal (posts written at /admin) |
+| `/admin` | Private: sign in to manage comments, journal and books |
 | `/support` | Tips / donations (button appears once `NEXT_PUBLIC_DONATE_URL` is set) |
 
 Every page sits behind an 18+ confirmation that's remembered per browser.
@@ -29,7 +31,8 @@ be managed without editing code.
 
 ## Environment variables (Vercel → Settings → Environment Variables)
 
-See `.env.local.example`. Nothing is required for the site to build today.
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are already set in Vercel.
+Optional: `NEXT_PUBLIC_DONATE_URL`. See `.env.local.example`.
 
 ## Local development
 

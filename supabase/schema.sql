@@ -1,0 +1,20 @@
+-- Jessie Bell site: database setup (already applied to the "Jessie Bell"
+-- Supabase project; kept here for reference / rebuilding).
+--
+-- Tables
+--   books          one row per book (edited at /admin -> Books)
+--   journal_posts  Jessie's Journal (edited at /admin -> Journal)
+--   comments       reader comments; new ones are 'pending' until approved
+--   admins         Supabase Auth users who can use /admin
+-- Storage
+--   bucket 'site'  public images uploaded from /admin (covers, journal pictures)
+--
+-- Security (row-level security on every table)
+--   visitors: read published books/posts and approved comments,
+--             submit a comment (name, message, book only; always 'pending'),
+--             report a comment via rpc report_comment(id) (3 reports -> back to pending)
+--   admins:   full read/write on books, posts, comments; upload to 'site'
+--
+-- To make someone an admin (after they create an account at /admin):
+--   insert into public.admins (user_id)
+--   select id from auth.users where email = 'their@email.com';

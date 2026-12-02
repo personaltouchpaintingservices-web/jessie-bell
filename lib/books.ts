@@ -1,5 +1,5 @@
-// All book content lives here for now. In Step 4 this moves into Supabase
-// so Jessie can edit it without touching code.
+// Book content now lives in Supabase (edit it at /admin). This file is the
+// fallback copy the site uses only if Supabase can't be reached.
 
 export type BookStatus = 'new' | 'out' | 'soon' | 'series';
 

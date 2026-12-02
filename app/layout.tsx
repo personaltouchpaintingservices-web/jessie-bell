@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/#samples">Samples</a>
               <a href="/gallery">Gallery</a>
               <a href="/#community">Community</a>
-              <a href="/#journal">Journal</a>
+              <a href="/journal">Journal</a>
               <a href="/support" className="donate-nav">&hearts; Support</a>
             </div>
           </nav>

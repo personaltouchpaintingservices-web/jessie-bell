@@ -1,18 +1,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { AUTHOR_AMAZON_URL, books, getBook, STATUS_LABEL } from '@/lib/books';
+import { AUTHOR_AMAZON_URL, STATUS_LABEL } from '@/lib/books';
+import { getBookBySlug, getBooks } from '@/lib/data';
 import BookCover from '@/app/components/BookCover';
 import Gallery from '@/app/components/Gallery';
+import Comments from '@/app/components/Comments';
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return books.map((b) => ({ slug: b.slug }));
+export const revalidate = 60;
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  return (await getBooks()).map((b) => ({ slug: b.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const book = getBook((await params).slug);
+  const book = await getBookBySlug((await params).slug);
   if (!book) return {};
   return {
     title: `Power Dynamics: ${book.title}`,
@@ -22,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BookPage({ params }: Props) {
-  const book = getBook((await params).slug);
+  const book = await getBookBySlug((await params).slug);
   if (!book) notFound();
 
   return (
@@ -84,12 +89,10 @@ export default async function BookPage({ params }: Props) {
       )}
 
       <div className="divider" />
-      <section>
-        <div className="panel">
-          <div className="eyebrow">Reader discussion</div>
-          <h3>Comments are coming soon</h3>
-          <p>A moderated space to talk about {book.title} will open here.</p>
-        </div>
+      <section id="discussion">
+        <div className="eyebrow">Reader discussion</div>
+        <h2>Talk about {book.title}</h2>
+        <Comments bookSlug={book.slug} />
       </section>
     </>
   );

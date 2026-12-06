@@ -3,6 +3,7 @@ import { AUTHOR_AMAZON_URL, STATUS_LABEL } from '@/lib/books';
 import { formatDate, galleryFrom, getBooks, getPosts } from '@/lib/data';
 import BookCover from './components/BookCover';
 import Gallery from './components/Gallery';
+import Trailer from './components/Trailer';
 
 export const revalidate = 60;
 
@@ -13,6 +14,7 @@ export default async function Home() {
   const samples = withSamples.slice(0, 2);
   const extraSample = withSamples[2];
   const gallery = galleryFrom(books).slice(0, 4);
+  const trailers = books.filter((b) => b.trailer).slice(0, 4);
 
   return (
     <>
@@ -109,6 +111,24 @@ export default async function Home() {
           </div>
         )}
       </section>
+
+      {trailers.length > 0 && (
+        <>
+          <div className="divider" />
+          <section id="trailers">
+            <div className="eyebrow">Now playing</div>
+            <h2>Watch the trailers</h2>
+            <div className="trailers">
+              {trailers.map((b) => (
+                <div key={b.slug}>
+                  <Trailer src={b.trailer!.src} poster={b.trailer!.poster} title={`${b.title} trailer`} />
+                  <Link className="trailer-caption" href={`/books/${b.slug}`}>{b.title} &rarr;</Link>
+                </div>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
 
       <div className="divider" />
       <section id="gallery">

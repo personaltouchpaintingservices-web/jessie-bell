@@ -6,6 +6,7 @@ import { getBookBySlug, getBooks } from '@/lib/data';
 import BookCover from '@/app/components/BookCover';
 import Gallery from '@/app/components/Gallery';
 import Comments from '@/app/components/Comments';
+import Trailer from '@/app/components/Trailer';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -73,6 +74,17 @@ export default async function BookPage({ params }: Props) {
               <p className="quote">{book.sample.text}</p>
               {book.sample.after && <p>{book.sample.after}</p>}
             </div>
+          </section>
+        </>
+      )}
+
+      {book.trailer && (
+        <>
+          <div className="divider" />
+          <section>
+            <div className="eyebrow">Watch the trailer</div>
+            <h2>{book.title}</h2>
+            <Trailer src={book.trailer.src} poster={book.trailer.poster} title={`${book.title} trailer`} />
           </section>
         </>
       )}

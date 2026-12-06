@@ -14,6 +14,8 @@ export type BookRow = {
   sample_text: string | null;
   sample_after: string | null;
   teasers: { src: string; alt: string }[];
+  trailer_url: string | null;
+  trailer_poster: string | null;
   featured: boolean;
   sort_order: number;
   published: boolean;
@@ -44,6 +46,7 @@ export function rowToBook(r: BookRow): Book & { featured: boolean } {
       ? { heading: r.sample_heading || 'Sample', text: r.sample_text, after: r.sample_after || undefined }
       : undefined,
     teasers: r.teasers?.length ? r.teasers : undefined,
+    trailer: r.trailer_url ? { src: r.trailer_url, poster: r.trailer_poster || undefined } : undefined,
     featured: r.featured,
   };
 }

@@ -14,6 +14,7 @@ export type Book = {
   amazonUrl?: string;
   sample?: { heading: string; text: string; after?: string };
   teasers?: { src: string; alt: string }[];
+  trailer?: { src: string; poster?: string };
 };
 
 export const STATUS_LABEL: Record<BookStatus, string> = {
@@ -101,6 +102,7 @@ export const books: Book[] = [
       { src: '/images/vote-teaser-2.jpg', alt: 'The Vote teaser comic, page 2: Very Generous' },
       { src: '/images/vote-teaser-3.jpg', alt: 'The Vote teaser comic, page 3: The Window' },
     ],
+    trailer: { src: '/videos/trailer-the-vote.mp4', poster: '/videos/trailer-the-vote.jpg' },
   },
   {
     slug: 'the-vote-part-two',
@@ -129,6 +131,7 @@ export const books: Book[] = [
       text: 'Amanda Majors comes to the Power Center to examine the books. She discovers a discrepancy no one can explain, and a formidable operations director who wants answers.',
     },
     teasers: [{ src: '/images/audit-teaser.jpg', alt: 'The Audit illustrated teaser, pages 1 to 3' }],
+    trailer: { src: '/videos/trailer-the-audit.mp4', poster: '/videos/trailer-the-audit.jpg' },
   },
 ];
 

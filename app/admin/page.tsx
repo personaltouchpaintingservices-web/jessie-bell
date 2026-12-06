@@ -220,7 +220,7 @@ function JournalAdmin() {
 const newBook: BookRow = {
   slug: '', title: '', series_label: 'Power Dynamics', status: 'soon', tagline: '', blurb: '', cover_url: null,
   amazon_url: null, sample_heading: null, sample_text: null, sample_after: null, teasers: [], featured: false,
-  sort_order: 100, published: true,
+  sort_order: 100, published: true, trailer_url: null, trailer_poster: null,
 };
 
 function BooksAdmin() {
@@ -281,6 +281,8 @@ function BooksAdmin() {
       {field('Sample heading', 'sample_heading')}
       {field('Sample text', 'sample_text', 5)}
       {field('Line after the sample (optional)', 'sample_after')}
+      {field('Trailer video (/videos/file.mp4 or a YouTube link)', 'trailer_url')}
+      {field('Trailer preview image (optional)', 'trailer_poster')}
       <label>Order on the bookshelf (lower = earlier)
         <input type="number" value={edit.sort_order} onChange={(e) => setEdit({ ...edit, sort_order: Number(e.target.value) })} />
       </label>

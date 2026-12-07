@@ -207,3 +207,12 @@ label.check input { width: auto; }
 .gallery-book .head { margin-bottom: 0; }
 @media (max-width: 860px) { .trailers { grid-template-columns: 1fr; } }
 .gallery-book .trailer { max-width: 860px; }
+
+/* support page */
+.support-hero { max-width: 900px; }
+.support-hero .lead { font-size: 19px; color: #ecdde6; }
+.funds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.fund h3 { margin-bottom: 6px; }
+.fund p { margin: 0; font-size: 15px; }
+@media (max-width: 860px) { .funds { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .funds { grid-template-columns: 1fr; } }

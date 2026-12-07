@@ -146,7 +146,9 @@ export function getBook(slug: string) {
 export const AUTHOR_AMAZON_URL =
   'https://www.amazon.com/stores/Jessie-Bell/author/B0HSPFXPY6/allbooks';
 
-export const DONATE_URL = process.env.NEXT_PUBLIC_DONATE_URL || '';
+// Jessie's SubscribeStar page (tips + memberships). Linked ONLY from the
+// age-gated /support page, so YouTube never links straight to adult content.
+export const DONATE_URL = process.env.NEXT_PUBLIC_DONATE_URL || 'https://subscribestar.adult/jessiebell';
 
 export function galleryItems() {
   return books.flatMap((b) =>

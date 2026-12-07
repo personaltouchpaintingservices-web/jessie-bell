@@ -30,8 +30,8 @@ export default async function Home() {
           </h1>
           <p>
             Welcome to the world of Jessie Bell, where quiet lives meet unexpected temptations and every
-            decision has a consequence. Explore the stories, discover illustrated previews, and find your
-            next read.
+            decision has a consequence. Explore the stories, AI-illustrated teaser comics and trailers, and
+            find your next read.
           </p>
           <div className="buttons">
             <a className="btn" href="#library">Explore the books</a>
@@ -190,19 +190,19 @@ export default async function Home() {
 
       <div className="divider" />
       <section id="support">
-        <div className="eyebrow">Support independent fiction</div>
-        <h2>Help Jessie create more</h2>
+        <div className="eyebrow">Support Jessie</div>
+        <h2>Help me become Jessie Bell</h2>
         <div className="support-feature">
           <div>
-            <h3>Love the stories? Support their creator.</h3>
+            <h3>Jessie started as a pen name. Now she&rsquo;s who I want to become.</h3>
             <p>
-              Your voluntary support helps Jessie Bell keep writing new stories, developing illustrated
-              comics, and building this growing fictional universe. No subscription, no newsletter, and
-              no exclusive rewards promised.
+              I create these stories, comics and trailers with the help of AI, and every creative decision is
+              mine. Your support helps bring Jessie into real life, and with enough of it, makes this my
+              full-time work.
             </p>
             <div className="buttons">
-              <Link className="btn pink" href="/support">&hearts; Donate / Leave a tip</Link>
-              <a className="btn secondary" href="#library">Browse the books</a>
+              <Link className="btn pink" href="/support">&hearts; Support Jessie</Link>
+              <Link className="btn secondary" href="/about">Meet Jessie</Link>
             </div>
           </div>
           <div className="support-symbol" aria-hidden="true">&hearts;</div>

@@ -176,27 +176,23 @@ export default async function Home() {
 
       <div className="divider" />
       <section id="community">
-        <div className="eyebrow">Your voice matters</div>
-        <h2>Come sit in The Living Room</h2>
-        <div className="grid two">
-          <div className="panel">
-            <h3>The Living Room</h3>
+        <div className="lr-feature">
+          <a className="lr-feature-photo" href="/living-room">
+            <img src="/images/jessie-living-room.jpg" alt="Jessie Bell taking a mirror selfie in her room" loading="lazy" />
+          </a>
+          <div className="lr-feature-copy">
+            <div className="eyebrow">Your voice matters</div>
+            <div className="lr-script">Come sit with me&hellip;</div>
+            <h2>The Living Room</h2>
             <p>
-              Our cosy little corner for readers. Talk about the stories and characters, tell me what you want
-              next, or just chat. Adults only, friendly, and moderated.
-            </p>
-            <a className="btn" href="/living-room">Pull up a seat</a>
-          </div>
-          <div className="panel">
-            <h3>Talk about a book</h3>
-            <p>
-              Every book has its own discussion at the bottom of its page. Want to reach me privately?
-              Send me a message instead.
+              My cosy little corner for readers. Talk about the stories and the characters, tell me what you
+              want next, or just say hi. Adults only, friendly, and I read every post.
             </p>
             <div className="buttons">
-              <a className="btn secondary" href="#library">Pick a book</a>
-              <a className="btn secondary" href="/contact">Write to Jessie</a>
+              <a className="btn" href="/living-room">Pull up a seat</a>
+              <a className="btn secondary" href="/contact">Write to me privately</a>
             </div>
+            <p className="muted lr-note">Every book also has its own discussion at the bottom of its page.</p>
           </div>
         </div>
       </section>

@@ -69,7 +69,7 @@ export function ThreadList() {
           ))}
         </ul>
       )}
-      <h3 className="lounge-new-head">Start a conversation</h3>
+      <h3 className="lounge-new-head" id="start">Start a conversation</h3>
       <NewThread />
     </>
   );

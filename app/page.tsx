@@ -177,14 +177,27 @@ export default async function Home() {
       <div className="divider" />
       <section id="community">
         <div className="eyebrow">Your voice matters</div>
-        <h2>Talk about the stories</h2>
-        <div className="panel">
-          <h3>Every book has its own discussion</h3>
-          <p>
-            Open any book and scroll to the bottom to share your thoughts. Comments are reviewed before
-            they appear, so the conversation stays friendly and spoiler-aware.
-          </p>
-          <a className="btn secondary" href="#library">Pick a book</a>
+        <h2>Come sit in The Living Room</h2>
+        <div className="grid two">
+          <div className="panel">
+            <h3>The Living Room</h3>
+            <p>
+              Our cosy little corner for readers. Talk about the stories and characters, tell me what you want
+              next, or just chat. Adults only, friendly, and moderated.
+            </p>
+            <a className="btn" href="/living-room">Pull up a seat</a>
+          </div>
+          <div className="panel">
+            <h3>Talk about a book</h3>
+            <p>
+              Every book has its own discussion at the bottom of its page. Want to reach me privately?
+              Send me a message instead.
+            </p>
+            <div className="buttons">
+              <a className="btn secondary" href="#library">Pick a book</a>
+              <a className="btn secondary" href="/contact">Write to Jessie</a>
+            </div>
+          </div>
         </div>
       </section>
 

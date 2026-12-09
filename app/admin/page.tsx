@@ -5,7 +5,7 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase, SITE_BUCKET } from '@/lib/supabase';
 import type { BookRow, JournalPost } from '@/lib/data';
 
-type Tab = 'comments' | 'journal' | 'books';
+type Tab = 'comments' | 'messages' | 'living room' | 'journal' | 'books';
 type CommentRow = { id: number; book_slug: string; name: string; message: string; status: string; report_count: number; created_at: string };
 
 const slugify = (s: string) => s.toLowerCase().trim().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -58,12 +58,14 @@ export default function AdminPage() {
       ) : (
         <>
           <div className="tabs">
-            {(['comments', 'journal', 'books'] as Tab[]).map((t) => (
+            {(['comments', 'messages', 'living room', 'journal', 'books'] as Tab[]).map((t) => (
               <button key={t} className={`tab${tab === t ? ' on' : ''}`} onClick={() => setTab(t)}>{t}</button>
             ))}
           </div>
           <p className="muted">Changes appear on the public site within about a minute.</p>
           {tab === 'comments' && <CommentsAdmin />}
+          {tab === 'messages' && <MessagesAdmin />}
+          {tab === 'living room' && <LoungeAdmin />}
           {tab === 'journal' && <JournalAdmin />}
           {tab === 'books' && <BooksAdmin />}
         </>
@@ -304,6 +306,113 @@ function BooksAdmin() {
           <strong>{b.title}</strong>
           <span className="muted">{b.published ? b.status : 'hidden'}</span>
         </button>
+      ))}
+    </div>
+  );
+}
+
+type MessageRow = { id: number; name: string; email: string | null; message: string; handled: boolean; created_at: string };
+
+function MessagesAdmin() {
+  const [rows, setRows] = useState<MessageRow[]>([]);
+  const [showHandled, setShowHandled] = useState(false);
+  const load = useCallback(async () => {
+    const { data } = await supabase!.from('contact_messages').select('*').eq('handled', showHandled).order('created_at', { ascending: false }).limit(200);
+    setRows((data as MessageRow[]) || []);
+  }, [showHandled]);
+  useEffect(() => { load(); }, [load]);
+  const mark = async (id: number, handled: boolean) => { await supabase!.from('contact_messages').update({ handled }).eq('id', id); load(); };
+  const remove = async (id: number) => {
+    if (!confirm('Delete this message permanently?')) return;
+    await supabase!.from('contact_messages').delete().eq('id', id); load();
+  };
+  return (
+    <div className="admin-block">
+      <div className="tabs small">
+        <button className={`tab${!showHandled ? ' on' : ''}`} onClick={() => setShowHandled(false)}>new</button>
+        <button className={`tab${showHandled ? ' on' : ''}`} onClick={() => setShowHandled(true)}>handled</button>
+      </div>
+      {rows.length === 0 && <p className="muted">No messages.</p>}
+      {rows.map((m) => (
+        <div key={m.id} className="panel comment">
+          <div className="comment-head">
+            <strong>{m.name} {m.email && <a className="muted" href={`mailto:${m.email}`}>{m.email}</a>}</strong>
+            <span className="muted">{new Date(m.created_at).toLocaleString()}</span>
+          </div>
+          <p className="pre">{m.message}</p>
+          <div className="buttons">
+            {m.email && <a className="btn" href={`mailto:${m.email}?subject=${encodeURIComponent('Re: your message to Jessie Bell')}`}>Reply by email</a>}
+            <button className="btn secondary" onClick={() => mark(m.id, !m.handled)}>{m.handled ? 'Mark as new' : 'Mark handled'}</button>
+            <button className="btn secondary" onClick={() => remove(m.id)}>Delete</button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+type LThread = { id: number; title: string; name: string; body: string; status: string; pinned: boolean; report_count: number; created_at: string };
+type LReply = { id: number; thread_id: number; name: string; body: string; status: string; report_count: number; created_at: string; lounge_threads?: { title: string } | null };
+
+function LoungeAdmin() {
+  const [filter, setFilter] = useState<'pending' | 'approved' | 'rejected'>('pending');
+  const [threads, setThreads] = useState<LThread[]>([]);
+  const [replies, setReplies] = useState<LReply[]>([]);
+  const load = useCallback(async () => {
+    const [{ data: t }, { data: r }] = await Promise.all([
+      supabase!.from('lounge_threads').select('*').eq('status', filter).order('created_at', { ascending: false }).limit(200),
+      supabase!.from('lounge_replies').select('*, lounge_threads(title)').eq('status', filter).order('created_at', { ascending: false }).limit(200),
+    ]);
+    setThreads((t as LThread[]) || []);
+    setReplies((r as LReply[]) || []);
+  }, [filter]);
+  useEffect(() => { load(); }, [load]);
+  const upd = async (table: string, id: number, patch: Record<string, unknown>) => { await supabase!.from(table).update(patch).eq('id', id); load(); };
+  const del = async (table: string, id: number) => {
+    if (!confirm(table === 'lounge_threads' ? 'Delete this topic and all its replies?' : 'Delete this reply?')) return;
+    await supabase!.from(table).delete().eq('id', id); load();
+  };
+  const Actions = ({ table, id, status }: { table: string; id: number; status: string }) => (
+    <>
+      {status !== 'approved' && <button className="btn" onClick={() => upd(table, id, { status: 'approved' })}>Approve</button>}
+      {status !== 'rejected' && <button className="btn secondary" onClick={() => upd(table, id, { status: 'rejected' })}>Reject</button>}
+      <button className="btn secondary" onClick={() => del(table, id)}>Delete</button>
+    </>
+  );
+  return (
+    <div className="admin-block">
+      <div className="tabs small">
+        {(['pending', 'approved', 'rejected'] as const).map((f) => (
+          <button key={f} className={`tab${filter === f ? ' on' : ''}`} onClick={() => setFilter(f)}>{f}</button>
+        ))}
+      </div>
+      <h3>Topics</h3>
+      {threads.length === 0 && <p className="muted">None.</p>}
+      {threads.map((t) => (
+        <div key={t.id} className="panel comment">
+          <div className="comment-head">
+            <strong>{t.pinned ? '📌 ' : ''}{t.title} <span className="muted">by {t.name}</span></strong>
+            <span className="muted">{new Date(t.created_at).toLocaleString()}{t.report_count ? ` · reported ${t.report_count}x` : ''}</span>
+          </div>
+          <p className="pre">{t.body}</p>
+          <div className="buttons">
+            <Actions table="lounge_threads" id={t.id} status={t.status} />
+            {t.status === 'approved' && <button className="btn secondary" onClick={() => upd('lounge_threads', t.id, { pinned: !t.pinned })}>{t.pinned ? 'Unpin' : 'Pin'}</button>}
+            {t.status === 'approved' && <a className="btn secondary" href={`/living-room/${t.id}`} target="_blank">View</a>}
+          </div>
+        </div>
+      ))}
+      <h3>Replies</h3>
+      {replies.length === 0 && <p className="muted">None.</p>}
+      {replies.map((r) => (
+        <div key={r.id} className="panel comment">
+          <div className="comment-head">
+            <strong>{r.name} <span className="muted">in &ldquo;{r.lounge_threads?.title || 'topic #' + r.thread_id}&rdquo;</span></strong>
+            <span className="muted">{new Date(r.created_at).toLocaleString()}{r.report_count ? ` · reported ${r.report_count}x` : ''}</span>
+          </div>
+          <p className="pre">{r.body}</p>
+          <div className="buttons"><Actions table="lounge_replies" id={r.id} status={r.status} /></div>
+        </div>
       ))}
     </div>
   );

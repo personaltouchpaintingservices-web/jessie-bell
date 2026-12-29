@@ -10,6 +10,8 @@ import AgeGate from './components/AgeGate';
 import { AUTHOR_AMAZON_URL } from '@/lib/books';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://jessie-bell.vercel.app'),
+  verification: { google: '6XPYe1cpOGLAg3pHdDh4rNDy04o3HfueQmsyhbd_1DE' },
   title: { default: 'Jessie Bell | Power Dynamics', template: '%s | Jessie Bell' },
   description:
     'The world of Jessie Bell: Power Dynamics, a series of adult fiction where quiet lives meet unexpected temptations. Books, illustrated previews, and samples.',

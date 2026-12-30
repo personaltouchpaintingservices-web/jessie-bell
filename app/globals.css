@@ -256,3 +256,14 @@ label.check input { width: auto; }
   .lr-photo, .lr-feature-photo { max-width: 420px; margin: 0 auto; }
   .lr-feature { padding: 22px; }
 }
+
+/* newsletter signup */
+.newsletter { border-top: 1px solid var(--line); background: linear-gradient(180deg, #170f1f, #1f1427); padding: 56px 24px; }
+.newsletter-inner { max-width: 620px; margin: 0 auto; text-align: center; }
+.newsletter h2 { margin: 0 0 10px; }
+.newsletter p { color: var(--sub); }
+.newsletter-form { display: flex; gap: 10px; margin-top: 18px; }
+.newsletter-form input[type='email'] { flex: 1; }
+.newsletter-form .btn { white-space: nowrap; }
+.newsletter-thanks { font-size: 18px; color: var(--ink) !important; }
+@media (max-width: 560px) { .newsletter-form { flex-direction: column; } }

@@ -7,6 +7,7 @@ import '@fontsource/great-vibes/400.css';
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/react';
 import AgeGate from './components/AgeGate';
+import Newsletter from './components/Newsletter';
 import { AUTHOR_AMAZON_URL } from '@/lib/books';
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </nav>
         </header>
         <main>{children}</main>
+        <Newsletter />
         <footer className="site">
           &copy; {new Date().getFullYear()} Jessie Bell &middot; Fiction for adults 18+ &middot;{' '}
           <a href={AUTHOR_AMAZON_URL} target="_blank" rel="noopener noreferrer">Jessie Bell on Amazon</a> &middot;{' '}
